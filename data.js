@@ -1,12 +1,6 @@
 // Dados do guia, traduzidos dos guias que o Eric juntou (party setup, Visions por personagem, tier list, diálogos).
 // Nomes de Visions e habilidades ficam em inglês, como aparecem no jogo.
 
-const TIER = {
-  Terra: 'S', "Y'shtola": 'S', Bartz: 'S', Sephiroth: 'S', Ayaka: 'S',
-  'Warrior of Light': 'A', Firion: 'A', Squall: 'A', Cloud: 'A', Shantotto: 'A', Victoria: 'A', Wilhelm: 'A', Camille: 'A',
-  Leah: 'B', 'Onion Knight': 'B', Noctis: 'B', Tidus: 'B', Cecil: 'B', Clive: 'B',
-  Tronn: 'C', Zidane: 'C', Lightning: 'C', Amelia: 'C', Aileen: 'C', Vaan: 'C', Charlotte: 'C',
-};
 
 const CHARS = {
   rain: {
@@ -253,3 +247,44 @@ const CHAPTERS = [
     notas: ['Rain tanka, Nichol buffa e dois magos causam o dano.', 'O MRP por batalha aumenta perto do fim e Victoria dá MRP Gain +50%: bom momento para farmar habilidades.'],
   },
 ];
+
+// Tier list de Visions: [nome, papel, elementos, pontos]
+const VISIONS = {
+  S: [
+    ['Terra', 'Commando', 'Gelo, Água, Fogo', ['Vision de ataque mágico mais forte do jogo.', 'Arms Akimbo + Magic Barrage + Ultima causa dano enorme em um turno.', 'Magic Boost e Sharp Mind aumentam o dano.', 'Passiva Ribbon protege contra status e libera espaço de acessório.']],
+    ['Y’shtola', 'Breaker', 'Gelo, Cura, Vento', ['Magic Barrage, ótima contra um alvo ou vários.', 'Magias fortes de Vento e Gelo, e Foul of the Seventh Dawn (sem elemento).', 'Funciona como suporte secundário com curas e buffs.']],
+    ['Bartz', 'Breaker', 'Terra, Raio, Vento', ['Spellblade, com Dual Spellblade dobrando o dano no turno.', 'Mimic copia a skill de um aliado, mesmo que a unidade não tenha.', 'Arms Akimbo + Double Action + Dual Spellblade causa dano massivo.', 'Flare Blade ataca e quebra Stagger.']],
+    ['Sephiroth', 'Commando', 'Gelo, Raio, Cura, Fogo, Trevas', ['Atacante fortíssimo com skills.', 'As melhores passivas quando despertado (Awakening).', 'Chance de crítico até +40%.', 'Moiety’s Mirror contra-ataca com skills.']],
+    ['Ayaka', 'Medic', 'Cura', ['Vision de cura mais forte do jogo.', 'LB Charge on Heal: usa Limit Burst só curando.', 'Curar aumenta o dano e o Stagger, bom em lutas longas.', 'Imune a morte instantânea; serve para qualquer um que vá curar.']],
+  ],
+  A: [
+    ['Warrior of Light', 'Sentinel', 'Terra, Luz, Raio, Cura', ['Melhor Vision de tanque: provocação, contra-ataque e proteção do time. Ideal para o Rain.', 'Curaga para se curar.', 'Multi-Cover combina com Reflex (Noctis) e Spry Steps (Onion Knight).', 'Com Guard e Protect (Wilhelm) vira um tanque impenetrável.']],
+    ['Firion', 'Breaker', 'Luz, Raio, Vento', ['Arms Akimbo, uma das melhores skills: duas ações por turno.', 'Fulminating Strike aumenta o Stagger dos ataques seguintes.', 'Bravery on Stagger fortalece golpes físicos ao quebrar o inimigo.', 'Bladeblitz e Decimating Attacks para farmar inimigos fracos.', 'Arms Akimbo custa 40 MP: pesa em quem tem pouco MP.']],
+    ['Squall', 'Commando', 'Água, Fogo', ['Bom em ataques físicos e mágicos.', 'Double Action: duas ações que não sejam magia branca/negra no turno.', 'Awakening 1 aumenta ataque físico e mágico.', 'Improvement e Trigger aumentam o dano.', 'Com Aim (Amelia), tudo após Gut Rip vira crítico.']],
+    ['Cloud', 'Breaker', 'Raio, Água', ['Especialista em crítico, com Ascension e passivas.', 'Skills de Raio e Água.', 'Crítico aumenta Stagger e dano, e devolve MP.', 'Deathblow combina com Aim (Amelia).']],
+    ['Shantotto', 'Commando', 'Raio, Água, Trevas', ['Dualcast: duas magias brancas/negras no turno.', 'Meteor e Flare, fortes e sem elemento.', 'Area Effect Adept tira a redução de dano em área.', 'Play Rough fortalece skills contra quem já te atacou.', 'Vários jeitos de recuperar MP.']],
+    ['Victoria', 'Commando', 'Gelo, Vento, Trevas', ['Especialista em Trevas, Vento e Gelo.', 'MRP Gain +50% ao farmar MRP com outras Visions.', 'Várias passivas de ataque mágico.', 'Drop Rate Up: +25% de drop, ideal para farmar no fim de jogo.']],
+    ['Wilhelm', 'Sentinel', 'Terra, Água', ['Tanque que reduz dano recebido. Ideal para o Rain.', 'General’s Pride atrai todos os inimigos no começo; Guard reduz o dano.', 'Riposte aplica status em quem ataca fisicamente.', 'Arms Akimbo + Multi-Cover + Guard protege o time inteiro.']],
+    ['Camille', 'Commando', 'Terra, Água', ['Quebradora rápida com golpes físicos fortes.', 'Essence of Mundanity reduz Stagger mas fortalece golpes físicos sem elemento, como Blade Dance.', 'Dá Haste a aliados ao agir antes do inimigo; mais forte quanto mais aliados com Haste.', 'Preemptive Strike combina com First Strike (Tidus).']],
+  ],
+  B: [
+    ['Leah', 'Medic', 'Luz, Cura', ['Essencial no começo pelas curas.', 'Curaga e Reraise.', 'Pass the Torch deixa um aliado agir no turno dela.', 'Pharmacology aumenta o efeito dos itens.', 'Auto-Cure Ailments remove status sozinho.']],
+    ['Onion Knight', 'Commando', 'Terra, Vento, Fogo', ['Bom em ataques físicos e mágicos.', 'LB Triple Charge facilita usar Limit Burst.', 'Magias de Fogo, Vento, Terra e Flare.', 'Late Bloomer: +30% de dano com LB em 50%; dá para chegar no 1º turno com LB Charge Opener (Aileen).']],
+    ['Noctis', 'Commando', 'Gelo, Luz, Raio', ['Especialista em Bonus Phase com Warp-Strike.', 'Awakening 3 garante ação na Bonus Phase ao critar.', 'Skills de Luz e Raio.', 'Reflex: chance de esquiva física, bom para o Rain.', 'Barrage acerta 4 vezes garantido, ótimo contra Cactuars.']],
+    ['Tidus', 'Breaker', 'Cura, Água, Vento', ['Alternativa ao Firion, com quebra um pouco menor.', 'First Strike age primeiro; Reckless Abandonment melhora o Stagger.', 'Tip-Top Shape: golpes físicos mais fortes quanto mais buffs (ótimo com Nichol).', 'Quick Hit ataca de novo ao derrotar um inimigo.']],
+    ['Cecil', 'Sentinel', 'Luz, Cura, Trevas', ['Especialista em Luz e Trevas.', 'Darkness acerta vários e combina com Reckless Abandonment (Tidus).', 'Quebrador secundário com Staggeringly Risky.', 'Magic Counter, útil para o Rain tankando.']],
+    ['Clive', 'Breaker', 'Vento, Fogo', ['Quebrador físico com Eikon Skills que mantém o HP alto.', 'Awakening 2: Eikon Skills gastam LB para causar mais dano, e dá regeneração.', 'Power Stagger aumenta o dano contra inimigos em Stagger.', 'Mirage anula ataques físicos.']],
+  ],
+  C: [
+    ['Tronn', 'Breaker', 'Gelo, Raio, Fogo', ['Quebrador focado em magia.', 'Half MP Cost economiza MP.', 'Superado por outras Visions de magia.']],
+    ['Zidane', 'Saboteur', 'Água, Vento', ['Especialista em debuffs e status.', 'Aggravation aumenta o dano contra alvos com debuff.', 'Estilo de nicho, geralmente pior que builds de dano.']],
+    ['Lightning', 'Breaker', 'Gelo, Raio', ['Especialista em Raio e Gelo.', 'Zantetsuken: 40% de chance de morte instantânea.', 'Overwhelm fortalece os ataques enquanto o alvo não for atingido por outros tipos de skill.']],
+    ['Amelia', 'Saboteur', 'Terra, Fogo', ['Aim e Dual Guns fazem skills saírem duas vezes.', 'Acumula debuffs no Awakening 3.']],
+    ['Aileen', 'Breaker', 'Terra, Gelo', ['Especialista em Terra e em barra de LB.', 'Vários jeitos de encher LB e passivas de Stagger com LB cheio.']],
+    ['Vaan', 'Breaker', 'Terra, Fogo', ['Quebrador de Fogo e Terra.', 'Melhor Vision para farmar gil, com Double Gil.']],
+    ['Charlotte', 'Sentinel', 'Gelo, Água', ['Especialista em ataques de Gelo.', 'Provoca inimigos facilmente depois de usar skills de Gelo.']],
+  ],
+};
+
+// Tier de cada Vision, derivado da tier list acima (chave com apóstrofo reto).
+const TIER = Object.fromEntries(Object.entries(VISIONS).flatMap(([t, l]) => l.map(v => [v[0].replace('\u2019', "'"), t])));

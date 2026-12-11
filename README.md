@@ -2,6 +2,7 @@
 
 PWA estático (HTML/CSS/JS, sem backend) com:
 - **Personagens:** melhores Visions (com tier), combo principal, build de fim de jogo, escolha de diálogo e em que capítulo usar cada um.
+- **Visions:** tier list S/A/B/C com papel, elementos, pontos fortes e quem usa cada uma.
 - **Times por capítulo:** time ativo e reserva do Capítulo 1 ao fim de jogo, com dicas.
 
 ## Rodar local

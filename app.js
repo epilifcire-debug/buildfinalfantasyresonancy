@@ -95,6 +95,26 @@ function chapter(cid) {
   <ul class="notes">${ch.notas.map(n => `<li>${n}</li>`).join('')}</ul>`;
 }
 
+const TIER_TXT = { S: 'As melhores do jogo', A: 'Muito fortes', B: 'Boas em funções específicas', C: 'De nicho ou superadas' };
+function visions() {
+  const usa = n => ORDER.filter(id => CHARS[id].visions.some(([v]) => v === n)).map(id => `<a href="#/p/${id}">${CHARS[id].nome}</a>`);
+  return `
+  <h1 class="chap-h">Visions e ranks</h1>
+  <p class="note">Tier list das Visions: S são as melhores, C as mais fracas ou de nicho. Em cada uma aparece quem a usa neste guia.</p>
+  <nav class="seg" aria-label="Ranks">${Object.keys(VISIONS).map(t => `<a href="#/v" data-jump="t-${t}">Tier ${t}</a>`).join('')}</nav>
+  ${Object.entries(VISIONS).map(([t, list]) => `
+    <h2 class="sec" id="t-${t}"><span class="tier ${t} big">${t}</span>${TIER_TXT[t]}</h2>
+    <ul class="vgrid">${list.map(([n, papel, el, pts]) => {
+      const u = usa(n);
+      return `<li class="vcard">
+        <h3>${n}</h3>
+        <p class="role">${papel} · ${el}</p>
+        <ul class="vpts">${pts.map(p => `<li>${p}</li>`).join('')}</ul>
+        ${u.length ? `<p class="vuse">Usada por: ${u.join(', ')}</p>` : ''}
+      </li>`; }).join('')}
+    </ul>`).join('')}`;
+}
+
 const shard = '<div class="shard" aria-hidden="true"><i></i><i></i><i></i></div>';
 function notFound() {
   return `<section class="sys">${shard}<h1>Essa página se partiu</h1>
@@ -112,16 +132,18 @@ window.addEventListener('unhandledrejection', e => errorScreen(e.reason));
 
 function route() {
   const [, kind, arg] = (location.hash.replace(/^#/, '') || '/').split('/');
-  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : notFound();
+  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? visions() : notFound();
   main.innerHTML = html;
-  const tab = kind === 'c' ? 'c' : !kind || kind === 'p' ? 'p' : '';
+  const tab = kind === 'c' || kind === 'v' ? kind : !kind || kind === 'p' ? 'p' : '';
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : '';
+  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? 'Visions' : '';
   document.title = (name ? name + ' · ' : '') + 'Guia de Build — Final Fantasy Resonance';
   scrollTo(0, 0);
   if (kind) main.focus({ preventScroll: true });
 }
 addEventListener('hashchange', route);
+// Atalhos dos ranks rolam até a seção sem trocar a rota.
+main.addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (a) { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
 route();
 
 // PWA: registra o SW e mostra o aviso quando houver versão nova esperando (sem trocar escondido).
