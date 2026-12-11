@@ -1,6 +1,6 @@
 importScripts('version.js');
 const CACHE = 'ffr-builds-v' + self.APP_VERSION;
-const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'version.js', 'manifest.webmanifest', 'offline.html', '404.html',
+const CORE = ['./', 'index.html', 'styles.css', 'app.js', 'data.js', 'farm.js', 'version.js', 'manifest.webmanifest', 'offline.html', '404.html',
   'icons/icon-192.png', 'icons/favicon.png', 'img/hero.webp', 'img/hero-sm.webp',
   ...['rain', 'lasswell', 'fina', 'lid', 'nichol', 'jake', 'sakura', 'archwitch'].map(n => `img/${n}.webp`)];
 

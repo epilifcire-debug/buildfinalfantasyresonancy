@@ -1,0 +1,93 @@
+// Aba Farm: dados do ffresonance.wiki (guias de farm, nível por capítulo, Tablet Shards e Magicite) + guia do bo3.gg.
+// Valores base, no Normal. EXP e Gil não mudam com a dificuldade; MRP no Expert ×1,5.
+
+const FARM = {
+  rapido: [
+    // [objetivo, inimigo, onde, recompensa base, a partir de]
+    ['EXP no começo', 'Dhorme Chimera', 'Ilha de Grandport (mapa)', '300 EXP · 600 Gil', 'Cap. 1'],
+    ['MRP no começo', 'Minituar', 'Ilha de Grandport (mapa)', '40 MRP', 'Cap. 1'],
+    ['EXP', 'Metal Minituar', 'Dirnado, perto da Dwarven Forge', '2.500 EXP', 'Cap. 2'],
+    ['MRP', 'Cactuar', 'Dirnado, a oeste do Sanctum of Onion Knight', '220 MRP', 'Cap. 2*'],
+    ['Gil', 'Mini Gil Snapper', 'Olderion (mapa)', '1.500 Gil', 'Cap. 3'],
+    ['EXP', 'Metal Cactuar', 'Mysidia, perto da Jotunn Cave', '25.000 EXP', 'Cap. 5'],
+    ['Gil', 'Gil Snapper', 'Mysidia, perto da Salome Cave', '13.000 Gil', 'Cap. 5'],
+    ['MRP', 'Gigantuar', 'Gronoa, perto da Necromonarch Cave', '600 MRP', 'Cap. 6'],
+    ['EXP', 'Metal Gigantuar', 'Pharm, entre Dragon’s Maw e Tartarosaurus Cave', '150.000 EXP', 'Cap. 7'],
+    ['Gil', 'King Gil Snapper', 'Pharm, mesma zona', '28.000 Gil', 'Cap. 7'],
+  ],
+  nivel: [
+    ['Capítulo 1', '3 a 11', 'Siren, nível 11'],
+    ['Capítulo 2', '13 a 18', 'Aether, nível 18'],
+    ['Capítulo 3', '20 a 26', 'Alluvion, nível 26'],
+    ['Capítulo 4', '26 a 31', 'Lazarov, nível 30'],
+    ['Capítulo 5', '34 a 39', 'Tellus, nível 39'],
+    ['Capítulo 6', '40 a 43', 'Gelidus, nível 43'],
+    ['Capítulo 7', '46 a 50', 'Umbra, nível 50'],
+    ['Capítulo 8', '55', 'Chaotic Darkness, nível 55'],
+  ],
+  zonas: [
+    ['Dirnado, oeste do Sanctum of Onion Knight', 'Toda batalha aleatória é um Cactuar sozinho (nível 30), desde que você fique fora das árvores. Melhor ponto fixo de MRP no meio do jogo.'],
+    ['Dirnado, perto da Dwarven Forge', '3 em cada 10 batalhas são Metal Minituar. Perto do Sanctum of Zidane e de Dilmagia, cerca de 1 em 6.'],
+    ['Zoldaad, perto do Sanctum of Shantotto e da Mozul Station', '1 em cada 3 batalhas é um Cactuar.'],
+    ['Mysidia, perto da Jotunn Cave', 'Metal Cactuar em cerca de 1 em 3 batalhas (no resto da ilha, 1 em 20).'],
+    ['Mysidia, perto da Salome Cave', 'Gil Snapper em cerca de 1 em 3 batalhas.'],
+    ['Gronoa, Necromonarch Cave e Sanctissimus Shrine', '1 em 4 batalhas é Gigantuar. Perto da Catacumba Cave: 3 em 10 Cactuar e 1 em 10 Gigantuar.'],
+    ['Pharm, entre Dragon’s Maw e Tartarosaurus Cave', 'Toda batalha é Metal Gigantuar, Gigantuar ou King Gil Snapper, cerca de 1/3 cada. O melhor ponto do jogo para os três.'],
+  ],
+  ilha: [
+    'Voe até o Reino de Pharm e vá para o sudeste, até a masmorra Dragon’s Maw.',
+    'O nível recomendado é 55, mas os inimigos lá dentro chegam a 70 e não dá para fugir das batalhas.',
+    'Vença os chefes obrigatórios Intangir (nível 52) e Rogue Magitek Weapon (nível 63).',
+    'Siga até a saída do outro lado: ela leva à ilha na costa leste de Pharm. Não dá para pousar a aeronave direto nela.',
+    'Use o Warding Bell (metade dos encontros) na ida e troque pelo Foe Attractor (mais encontros) quando chegar.',
+  ],
+  vencer: [
+    ['Metais (Minituar, Cactuar, Gigantuar)', 'Anulam quase todo dano e esquivam 60%, mas têm só 6, 10 ou 14 de HP. Use golpes múltiplos que não erram: Barrage do Noctis (4 acertos garantidos) e, com Arms Akimbo do Firion, 8 acertos num turno, o bastante para matar um Metal Gigantuar no Casual. Eles só começam a fugir depois de agir 2 ou 3 vezes. First Strike (Tidus, MR 3) ajuda a agir antes.'],
+    ['Gil Snappers', 'Contra-atacam golpes físicos e alguns elementos curam eles. Use só magia de Gelo e acabe antes do 6º turno, quando fogem.'],
+    ['Cactuar e Gigantuar', 'Fracos a Gelo e Água, e param de esquivar quando entram em Stagger. Quebre primeiro e dê o golpe final com ele em Stagger: +30% de MRP.'],
+  ],
+  bonus: [
+    ['Sem dano (No Damage)', 'Vencer sem levar dano', '×1,2 EXP'],
+    ['Overkill', 'Atacar de novo na bonus phase depois de derrotar todos', '×1,3 Gil'],
+    ['Finalizar em Stagger', 'Derrotar o último inimigo em Stagger', '×1,3 MRP'],
+    ['Dificuldade Expert', 'Só afeta MRP', '×1,5 MRP'],
+  ],
+  itens: [
+    ['Adept’s Armlet', 'EXP', 'Dobra o EXP de quem usa. 25.000 Gil nas lojas da aeronave e da Crystal Tower.'],
+    ['Mastery Pendant', 'MRP', 'Dobra o MRP de quem usa. Tesouro escondido nº 13 do Mysidia Radar.'],
+    ['Victoria · MRP Gain +50%', 'MRP', 'Mastery Rank 7 da Victoria, 30 AP. Não soma com o Pendant: use em personagens diferentes.'],
+    ['Victoria · Drop Rate Up', 'Itens', 'Mastery Rank 9: +25% de chance de drop.'],
+    ['Vaan · Double Gil', 'Gil', 'Mastery Rank 9: dobra o Gil das batalhas. Gil Farmer (MR 1 e 3) rouba Gil a cada Stagger.'],
+    ['Foe Attractor', 'Mais lutas', 'Aumenta os encontros. 12.000 Gil no Colosseum depois da Fledgling League.'],
+    ['Warding Bell', 'Menos lutas', 'Metade dos encontros. Mesma loja, mesmo preço.'],
+  ],
+  conta: [
+    ['Metal Gigantuar, sem bônus', '150.000 EXP'],
+    ['+ sem dano', '180.000 EXP'],
+    ['+ Adept’s Armlet', '300.000 EXP'],
+    ['+ Armlet e sem dano', '360.000 EXP'],
+    ['Gigantuar no Expert + Pendant + finalizar em Stagger', '2.340 MRP'],
+  ],
+  magicite: [
+    ['Magicite Shard', 'Awakening 1', '1º grátis com o moogle de Grandport Harbor (cap. 1). Oblivion Palace com 9 e 24 Tablet Shards. Espers Siren, Ramuh e Leviathan. Colosseum: 10.000 Gil (com a prova Fledgling).'],
+    ['Magicite', 'Awakening 2', 'Oblivion Palace com 40 Tablet Shards. Espers Ifrit, Shiva e Titan. Colosseum: 50.000 Gil (prova Brawler). Missões que dão as Visions Aileen, Amelia, Camille e Victoria.'],
+    ['Magicite Cryst', 'Awakening 3', 'Oblivion Palace com 64 Tablet Shards. Espers Odin e Bahamut. Navio mercador: 50.000 Gil, uma vez só, a partir do cap. 7 (Wandering Lands). Colosseum: 250.000 Gil (prova Gladiator). Missões que dão Ayaka, Charlotte e Wilhelm.'],
+  ],
+  tablets: [
+    ['1 · Grandshelt, Grandport, Kolobos', 12, 12, '4 de 25'],
+    ['2 · Dirnado', 15, 27, '7'],
+    ['3 · Olderion', 15, 42, '11 (com o Magicite)'],
+    ['4 · Zoldaad e Colosseum', 16, 58, '15'],
+    ['5 · Mysidia', 17, 75, '19 (com o Magicite Cryst)'],
+    ['6 · Gronoa', 12, 87, '22'],
+    ['7 · Pharm', 9, 96, '24'],
+    ['8 · Crystal Tower', 3, 99, '25'],
+  ],
+  erros: [
+    'Farmar EXP no Expert: ele só aumenta MRP. Para nível, o Casual é mais rápido (metais com menos HP, mesmo EXP).',
+    'Gastar turnos com buffs contra metais: eles fogem na 3ª ou 4ª ação.',
+    'Bater fisicamente ou usar o elemento errado no King Gil Snapper: só magia de Gelo.',
+    'Esquecer Armlet e Pendant antes de começar: o bônus vale só para quem usa.',
+    'Deixar equipada uma Vision já no MR 9: troque para outra e não desperdice MRP.',
+  ],
+};

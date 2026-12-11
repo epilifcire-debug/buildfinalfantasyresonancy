@@ -167,6 +167,42 @@ function visionDetail(slug) {
   </article>`;
 }
 
+const rows = (head, data) => `<div class="scroll"><table class="stack"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+  <tbody>${data.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const sec = t => `<h2 class="sec"><span class="gem" aria-hidden="true"></span>${t}</h2>`;
+function farm() {
+  const F = FARM;
+  return `
+  <h1 class="chap-h">Onde farmar</h1>
+  <p class="note">EXP para upar, MRP para o Mastery Rank das Visions, Gil e Magicite para despertar. Valores base no Normal: EXP e Gil são iguais em qualquer dificuldade, MRP rende ×1,5 no Expert.</p>
+  ${sec('Resumo rápido')}
+  ${rows(['Objetivo', 'Inimigo', 'Onde', 'Recompensa', 'Desde'], F.rapido)}
+  <p class="note small">* O wiki já mostra esse Cactuar de Dirnado a partir do cap. 2, mas ele é nível 30: na prática compensa a partir do cap. 4–5, quando a aeronave facilita voltar lá.</p>
+  ${sec('Nível recomendado por capítulo')}
+  <p class="note">Esteja no nível do último chefe antes de chegar nele e a história não pede grind.</p>
+  ${rows(['Capítulo', 'Nível', 'Último chefe'], F.nivel)}
+  ${sec('Zonas com mais chance')}
+  <ul class="list">${F.zonas.map(([z, t]) => `<li><span class="n">◆</span><div><h3>${z}</h3><p>${t}</p></div></li>`).join('')}</ul>
+  ${sec('Como chegar na ilha de Pharm (cap. 7–8)')}
+  <ol class="notes steps">${F.ilha.map(x => `<li>${x}</li>`).join('')}</ol>
+  ${sec('Como vencer cada alvo')}
+  <ul class="list">${F.vencer.map(([z, t]) => `<li><span class="n">◆</span><div><h3>${z}</h3><p>${t}</p></div></li>`).join('')}</ul>
+  ${sec('Bônus que multiplicam')}
+  ${rows(['Bônus', 'Condição', 'Rende'], F.bonus)}
+  ${rows(['Item ou habilidade', 'Para', 'O que faz'], F.itens)}
+  <div class="combo"><h3>A conta no fim de jogo</h3>
+    <ul class="abil">${F.conta.map(([a, b]) => `<li><span>${a}: <b>${b}</b></span></li>`).join('')}</ul></div>
+  ${sec('Shards de Magicite (para despertar)')}
+  <p class="note">Cada Awakening de uma Vision pede uma peça: Shard para o 1, Magicite para o 2, Cryst para o 3. Quem desperta é o moogle, na maioria das cidades e na aeronave. Veja em cada Vision o que ela libera.</p>
+  ${rows(['Peça', 'Libera', 'Onde conseguir'], F.magicite)}
+  <div class="combo"><h3>Tablet Shards: as pedras que brilham</h3>
+    <p>Pegue toda pedra brilhante em cidades e masmorras (são 99 em 48 lugares). Leve para a princesa do <b>Oblivion Palace</b>, no trecho de Grandport do Reino de Grandshelt: a cada poucas pedras ela abre um dos 25 baús, que dão 2 Magicite Shards, 1 Magicite, 1 Magicite Cryst, 2 Adamantite e a Lightbringer (com 99). A Dreadwing Mallet da Lid sai com 16.</p></div>
+  ${rows(['Cap. · Ilha', 'Pedras', 'Total', 'Baús abertos'], F.tablets)}
+  ${sec('Erros que desperdiçam tempo')}
+  <ul class="notes">${F.erros.map(x => `<li>${x}</li>`).join('')}</ul>
+  <p class="note small">Fontes: ffresonance.wiki (guias de farm, nível por capítulo e Tablet Shards) e bo3.gg (guia de farm por capítulo).</p>`;
+}
+
 const shard = '<div class="shard" aria-hidden="true"><i></i><i></i><i></i></div>';
 function notFound() {
   return `<section class="sys">${shard}<h1>Essa página se partiu</h1>
@@ -184,11 +220,11 @@ window.addEventListener('unhandledrejection', e => errorScreen(e.reason));
 
 function route() {
   const [, kind, arg] = (location.hash.replace(/^#/, '') || '/').split('/');
-  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? (arg ? visionDetail(arg) : visions()) : notFound();
+  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? (arg ? visionDetail(arg) : visions()) : kind === 'f' ? farm() : notFound();
   main.innerHTML = html;
-  const tab = kind === 'c' || kind === 'v' ? kind : !kind || kind === 'p' ? 'p' : '';
+  const tab = kind === 'c' || kind === 'v' || kind === 'f' ? kind : !kind || kind === 'p' ? 'p' : '';
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? (arg ? 'Vision' : 'Visions') : '';
+  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? (arg ? 'Vision' : 'Visions') : kind === 'f' ? 'Farm' : '';
   document.title = (name ? name + ' · ' : '') + 'Guia de Build — Final Fantasy Resonance';
   scrollTo(0, 0);
   if (kind) main.focus({ preventScroll: true });
