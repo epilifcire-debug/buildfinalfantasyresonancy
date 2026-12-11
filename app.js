@@ -143,5 +143,5 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       const w = reg.installing;
       w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
     });
-  });
+  }).catch(() => {}); // sem SW (navegador antigo ou iframe): o guia funciona como site normal
 }
