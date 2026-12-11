@@ -83,6 +83,11 @@ const FARM = {
     ['7 · Pharm', 9, 96, '24'],
     ['8 · Crystal Tower', 3, 99, '25'],
   ],
+  roubo: [
+    ['Cactuar', 'Magicite Shard', 'Mapas de Dirnado, Zoldaad e Gronoa'],
+    ['Gigantuar', 'Magicite', 'Mapas de Gronoa e Pharm'],
+    ['Gargantuan Gigantuar', 'Magicite Cryst', 'Colosseum, Gladiator Battle 5'],
+  ],
   erros: [
     'Farmar EXP no Expert: ele só aumenta MRP. Para nível, o Casual é mais rápido (metais com menos HP, mesmo EXP).',
     'Gastar turnos com buffs contra metais: eles fogem na 3ª ou 4ª ação.',

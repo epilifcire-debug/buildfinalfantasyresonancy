@@ -102,6 +102,7 @@ function visions() {
   return `
   <h1 class="chap-h">Visions e ranks</h1>
   <p class="note">Tier list das Visions: S são as melhores, C as mais fracas ou de nicho. Em cada uma aparece quem a usa neste guia.</p>
+  <a class="cta" href="#/e"><span class="gem" aria-hidden="true"></span><span><b>Ordem de evolução</b><small>Quais Visions despertar e upar primeiro, capítulo a capítulo</small></span></a>
   <nav class="seg" aria-label="Ranks">${Object.keys(VISIONS).map(t => `<a href="#/v" data-jump="t-${t}">Tier ${t}</a>`).join('')}</nav>
   ${Object.entries(VISIONS).map(([t, list]) => `
     <h2 class="sec" id="t-${t}"><span class="tier ${t} big">${t}</span>${TIER_TXT[t]}</h2>
@@ -170,6 +171,35 @@ function visionDetail(slug) {
 const rows = (head, data) => `<div class="scroll"><table class="stack"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
   <tbody>${data.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const sec = t => `<h2 class="sec"><span class="gem" aria-hidden="true"></span>${t}</h2>`;
+function evol() {
+  const E = EVOL, vl = n => { const s = vslug(n.replace(/ \(.*\)$/, '')); return VSIZE[s] ? `<a href="#/v/${s}">${n}</a>` : n; };
+  return `
+  <a class="back" href="#/v">← Visions</a>
+  <h1 class="chap-h">Ordem de evolução das Visions</h1>
+  <p class="note">Quais Visions despertar e subir de Mastery Rank primeiro, conforme a história avança.</p>
+  ${sec('As regras')}
+  <ul class="list">${E.regras.map(([t, d]) => `<li><span class="n">◆</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
+  ${sec('Capítulo a capítulo')}
+  <div class="evo">${E.caps.map(c => `
+    <section class="evo-cap">
+      <h3>${c.cap}</h3>
+      ${c.novas.length ? `<p class="evo-new"><span>Novas Visions:</span> ${c.novas.map(vl).join(', ')}</p>` : ''}
+      <dl>
+        <dt>Despertar</dt><dd>${c.despertar}</dd>
+        <dt>Mastery Rank</dt><dd>${c.mastery}</dd>
+        <dt>Magicite</dt><dd>${c.shards}</dd>
+        <dt>Onde farmar</dt><dd>${c.farm}</dd>
+      </dl>
+    </section>`).join('')}</div>
+  <div class="two">
+    <div>${sec('Despertares que mais valem')}
+      <ol class="list">${E.despertarTop.map(([t, d], i) => `<li><span class="n">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol></div>
+    <div>${sec('Mastery Ranks que mais valem')}
+      <ol class="list">${E.masteryTop.map(([t, d], i) => `<li><span class="n">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol></div>
+  </div>
+  <p class="note small">Fontes: ffresonance.wiki (Visions para despertar, onde pegar cada Vision, melhor time e habilidades, Tablet Shards e Magicite).</p>`;
+}
+
 function farm() {
   const F = FARM;
   return `
@@ -192,12 +222,16 @@ function farm() {
   ${rows(['Item ou habilidade', 'Para', 'O que faz'], F.itens)}
   <div class="combo"><h3>A conta no fim de jogo</h3>
     <ul class="abil">${F.conta.map(([a, b]) => `<li><span>${a}: <b>${b}</b></span></li>`).join('')}</ul></div>
+  <a class="cta" href="#/e"><span class="gem" aria-hidden="true"></span><span><b>Em quais Visions gastar</b><small>A ordem de despertar e de Mastery Rank, capítulo a capítulo</small></span></a>
   ${sec('Shards de Magicite (para despertar)')}
   <p class="note">Cada Awakening de uma Vision pede uma peça: Shard para o 1, Magicite para o 2, Cryst para o 3. Quem desperta é o moogle, na maioria das cidades e na aeronave. Veja em cada Vision o que ela libera.</p>
   ${rows(['Peça', 'Libera', 'Onde conseguir'], F.magicite)}
   <div class="combo"><h3>Tablet Shards: as pedras que brilham</h3>
     <p>Pegue toda pedra brilhante em cidades e masmorras (são 99 em 48 lugares). Leve para a princesa do <b>Oblivion Palace</b>, no trecho de Grandport do Reino de Grandshelt: a cada poucas pedras ela abre um dos 25 baús, que dão 2 Magicite Shards, 1 Magicite, 1 Magicite Cryst, 2 Adamantite e a Lightbringer (com 99). A Dreadwing Mallet da Lid sai com 16.</p></div>
   ${rows(['Cap. · Ilha', 'Pedras', 'Total', 'Baús abertos'], F.tablets)}
+  <div class="combo"><h3>Magicite sem limite: roubando com o Zidane</h3>
+    <p>Baús, missões e chefes acabam. O Zidane ensina Steal no MR 1 (Mug no MR 5). O Awakening 1 dele aumenta a chance do item raro e o Awakening 3 (Treasure Hunter) garante. Aí todo roubo bem-sucedido rende:</p></div>
+  ${rows(['Inimigo', 'Item raro', 'Onde'], F.roubo)}
   ${sec('Erros que desperdiçam tempo')}
   <ul class="notes">${F.erros.map(x => `<li>${x}</li>`).join('')}</ul>
   <p class="note small">Fontes: ffresonance.wiki (guias de farm, nível por capítulo e Tablet Shards) e bo3.gg (guia de farm por capítulo).</p>`;
@@ -220,11 +254,11 @@ window.addEventListener('unhandledrejection', e => errorScreen(e.reason));
 
 function route() {
   const [, kind, arg] = (location.hash.replace(/^#/, '') || '/').split('/');
-  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? (arg ? visionDetail(arg) : visions()) : kind === 'f' ? farm() : notFound();
+  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? (arg ? visionDetail(arg) : visions()) : kind === 'f' ? farm() : kind === 'e' ? evol() : notFound();
   main.innerHTML = html;
-  const tab = kind === 'c' || kind === 'v' || kind === 'f' ? kind : !kind || kind === 'p' ? 'p' : '';
+  const tab = kind === 'e' ? 'v' : kind === 'c' || kind === 'v' || kind === 'f' ? kind : !kind || kind === 'p' ? 'p' : '';
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? (arg ? 'Vision' : 'Visions') : kind === 'f' ? 'Farm' : '';
+  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? (arg ? 'Vision' : 'Visions') : kind === 'f' ? 'Farm' : kind === 'e' ? 'Ordem de evolução' : '';
   document.title = (name ? name + ' · ' : '') + 'Guia de Build — Final Fantasy Resonance';
   scrollTo(0, 0);
   if (kind) main.focus({ preventScroll: true });
