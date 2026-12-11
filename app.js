@@ -1,0 +1,147 @@
+const VERSION = 'v' + self.APP_VERSION;
+const main = document.getElementById('main');
+const ORDER = Object.keys(CHARS);
+document.querySelectorAll('[data-version]').forEach(el => (el.textContent = VERSION));
+
+const tier = v => { const t = TIER[v.replace('’', "'")]; return t ? `<span class="tier ${t}" title="Tier ${t} na tier list">${t}</span>` : ''; };
+const img = (id, alt = '') => `<img src="img/${id}.webp" alt="${alt}" loading="lazy" decoding="async">`;
+
+function home() {
+  return `
+  <section class="hero">
+    <img src="img/hero.webp" srcset="img/hero-sm.webp 800w, img/hero.webp 1600w" sizes="(min-width: 1120px) 1120px, 100vw" alt="">
+    <div>
+      <h1>Guia de build</h1>
+      <p>As melhores Visions e habilidades de cada personagem, e o time recomendado em cada capítulo até o fim da história.</p>
+    </div>
+  </section>
+  <h2 class="sec"><span class="gem" aria-hidden="true"></span>Escolha um personagem</h2>
+  <div class="grid">
+    ${ORDER.map(id => `
+      <a class="card" href="#/p/${id}">
+        <div class="art">${img(id)}</div>
+        <div class="info"><h3>${CHARS[id].nome}</h3><p>${CHARS[id].papel}</p></div>
+      </a>`).join('')}
+  </div>`;
+}
+
+function character(id) {
+  const c = CHARS[id];
+  if (!c) return notFound();
+  const usos = CHAPTERS.flatMap(ch =>
+    [...ch.time.map(m => [m, 'time']), ...ch.reserva.map(m => [m, 'reserva'])]
+      .filter(([m]) => m[0] === id)
+      .map(([m, onde]) => `<a href="#/c/${ch.id}">${ch.nome} <span>· ${m[1].join(', ')}${onde === 'reserva' ? ' (reserva)' : ''}</span></a>`));
+  return `
+  <a class="back" href="#/">← Personagens</a>
+  <article class="detail">
+    <div class="portrait">${img(id, c.nome)}</div>
+    <div>
+      <h1>${c.nome}</h1>
+      <p class="meta"><span><b>Papel:</b> ${c.papel}</span><span><b>Entra:</b> ${c.entra}</span></p>
+      <p class="lead">${c.destaque}</p>
+      <p class="note">${c.resumo}</p>
+      <section class="combo"><h3>Combo principal: ${c.combo.nome}</h3><p>${c.combo.texto}</p></section>
+
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Visions recomendadas</h2>
+      <ol class="list">
+        ${c.visions.map(([v, t], i) => `<li><span class="n">${i + 1}</span><div><h3>${v} ${tier(v)}</h3><p>${t}</p></div></li>`).join('')}
+      </ol>
+
+      ${c.final ? `
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Build de fim de jogo</h2>
+      <div class="endgame">
+        <p><b>Vision:</b> ${c.final.vision} ${tier(c.final.vision)}</p>
+        <ul class="abil">${c.final.habs.map(h => `<li>${h}</li>`).join('')}</ul>
+        ${c.final.nota ? `<p class="note">${c.final.nota}</p>` : ''}
+      </div>` : ''}
+
+      ${usos.length ? `
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Em cada capítulo</h2>
+      <div class="chaps">${usos.join('')}</div>` : ''}
+
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Escolha de diálogo sugerida</h2>
+      <p class="note">${c.dialogo}</p>
+      ${c.extra ? `<p class="note">${c.extra}</p>` : ''}
+    </div>
+  </article>`;
+}
+
+function member([id, visions, papel, dica]) {
+  const c = CHARS[id];
+  return `<li class="member">
+    <div class="av">${img(id)}</div>
+    <div>
+      <h3><a href="#/p/${id}">${c.nome}</a></h3>
+      <p class="role">${papel}</p>
+      <p class="vis">${visions.map(v => `<b>${v}</b>`).join(' ou ')}</p>
+      ${dica ? `<p class="tip">${dica}</p>` : ''}
+    </div>
+  </li>`;
+}
+
+function chapter(cid) {
+  const ch = CHAPTERS.find(x => x.id === cid);
+  if (!ch) return notFound();
+  return `
+  <nav class="seg" aria-label="Capítulos">
+    ${CHAPTERS.map(x => `<a href="#/c/${x.id}"${x.id === cid ? ' aria-current="page"' : ''}>${x.nome}</a>`).join('')}
+  </nav>
+  <h1 class="chap-h">${ch.nome}</h1>
+  <h2 class="sec"><span class="gem" aria-hidden="true"></span>Time ativo</h2>
+  <ul class="team">${ch.time.map(member).join('')}</ul>
+  ${ch.reserva.length ? `<h2 class="sec"><span class="gem" aria-hidden="true"></span>Reserva</h2><ul class="team">${ch.reserva.map(member).join('')}</ul>` : ''}
+  <h2 class="sec"><span class="gem" aria-hidden="true"></span>Dicas do capítulo</h2>
+  <ul class="notes">${ch.notas.map(n => `<li>${n}</li>`).join('')}</ul>`;
+}
+
+const shard = '<div class="shard" aria-hidden="true"><i></i><i></i><i></i></div>';
+function notFound() {
+  return `<section class="sys">${shard}<h1>Essa página se partiu</h1>
+    <p>O endereço não existe neste guia. Volte ao início para escolher um personagem ou capítulo.</p>
+    <a class="btn" href="#/" style="display:inline-flex;align-items:center;text-decoration:none">Voltar ao início</a></section>`;
+}
+function errorScreen(msg) {
+  main.innerHTML = `<section class="sys">${shard}<h1>O guia não carregou direito</h1>
+    <p>Algo falhou ao montar esta tela. Tente de novo; se continuar, atualize o app.</p>
+    <button class="btn" onclick="location.reload()">Tentar novamente</button>
+    <details><summary>Detalhes para o suporte</summary><pre>${String(msg).replace(/[<&]/g, s => (s === '<' ? '&lt;' : '&amp;'))} · ${VERSION}</pre></details></section>`;
+}
+window.addEventListener('error', e => errorScreen(e.message));
+window.addEventListener('unhandledrejection', e => errorScreen(e.reason));
+
+function route() {
+  const [, kind, arg] = (location.hash.replace(/^#/, '') || '/').split('/');
+  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : notFound();
+  main.innerHTML = html;
+  const tab = kind === 'c' ? 'c' : !kind || kind === 'p' ? 'p' : '';
+  document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : '';
+  document.title = (name ? name + ' · ' : '') + 'Guia de Build — Final Fantasy Resonance';
+  scrollTo(0, 0);
+  if (kind) main.focus({ preventScroll: true });
+}
+addEventListener('hashchange', route);
+route();
+
+// PWA: registra o SW e mostra o aviso quando houver versão nova esperando (sem trocar escondido).
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  const box = document.getElementById('update');
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloading) { reloading = true; location.reload(); } });
+  const offer = async worker => {
+    let nova = 'nova versão';
+    try { nova = 'v' + (await (await fetch('version.js', { cache: 'no-store' })).text()).match(/'([\d.]+)'/)[1]; } catch {}
+    document.getElementById('up-v').textContent = `${VERSION} → ${nova}. Builds e times revisados.`;
+    box.hidden = false;
+    document.getElementById('up-now').onclick = e => { e.target.disabled = true; e.target.textContent = 'Atualizando…'; worker.postMessage('skipWaiting'); };
+    document.getElementById('up-later').onclick = () => (box.hidden = true);
+  };
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w); });
+    });
+  });
+}

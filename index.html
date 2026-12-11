@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guia de Build — Final Fantasy Resonance</title>
+<meta name="description" content="Builds por personagem e times por capítulo de Final Fantasy Resonance.">
+<meta name="theme-color" content="#0A1430">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Início">
+    <span class="gem" aria-hidden="true"></span>
+    <span><b>Final Fantasy Resonance</b><small>Guia de build</small></span>
+  </a>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#/" data-tab="p">Personagens</a>
+    <a href="#/c/1" data-tab="c">Times por capítulo</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <a href="https://www.efcsys.com" target="_blank" rel="noopener">by: efcsys</a>
+  <span class="ver" data-version></span>
+</footer>
+
+<div class="update" id="update" role="dialog" aria-labelledby="up-t" hidden>
+  <span class="gem" aria-hidden="true"></span>
+  <div>
+    <p id="up-t"><b>Nova versão do guia</b></p>
+    <p class="muted" id="up-v"></p>
+  </div>
+  <div class="up-act">
+    <button class="btn" id="up-now">Atualizar agora</button>
+    <button class="btn ghost" id="up-later">Depois</button>
+  </div>
+</div>
+
+<script src="version.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

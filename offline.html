@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sem conexão — Guia de Build FFR</title>
+<meta name="theme-color" content="#0A1430">
+<link rel="icon" href="icons/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="main">
+<section class="sys">
+  <div class="shard" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1>Sem conexão com o cristal</h1>
+  <p>Você está offline e esta parte do guia ainda não foi salva no aparelho. Conecte-se e tente de novo.</p>
+  <button class="btn" onclick="location.reload()">Tentar novamente</button>
+</section>
+</main>
+<footer class="foot">
+  <a href="https://www.efcsys.com" target="_blank" rel="noopener">by: efcsys</a>
+  <span class="ver" data-version></span>
+</footer>
+<script src="version.js"></script>
+<script>document.querySelector('[data-version]').textContent = 'v' + self.APP_VERSION;</script>
+</body>
+</html>
