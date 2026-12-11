@@ -144,6 +144,8 @@ html { scroll-padding-top: 120px; }
 .foot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 20px 0 28px; border-top: 1px solid var(--line); }
 .foot a { color: var(--muted); text-decoration: none; font-size: 14px; }
 .foot a:hover { color: var(--text); }
+.credit { color: var(--muted); font-size: 12px; text-align: center; max-width: 60ch; padding: 0 20px 8px; }
+.credit a { color: var(--muted); text-decoration: underline; font-size: 12px; }
 .ver { color: var(--muted); font-size: 12px; opacity: .8; }
 
 /* Aviso de atualização */
