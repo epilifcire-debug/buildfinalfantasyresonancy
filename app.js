@@ -4,6 +4,7 @@ const ORDER = Object.keys(CHARS);
 document.querySelectorAll('[data-version]').forEach(el => (el.textContent = VERSION));
 
 const tier = v => { const t = TIER[v.replace('’', "'")]; return t ? `<span class="tier ${t}" title="Tier ${t} na tier list">${t}</span>` : ''; };
+const vslug = n => n.toLowerCase().replace(/[\u2019']/g, '').replace(/ /g, '-');
 const img = (id, alt = '') => `<img src="img/${id}.webp" alt="${alt}" loading="lazy" decoding="async">`;
 
 function home() {
@@ -45,7 +46,7 @@ function character(id) {
 
       <h2 class="sec"><span class="gem" aria-hidden="true"></span>Visions recomendadas</h2>
       <ol class="list">
-        ${c.visions.map(([v, t], i) => `<li><span class="n">${i + 1}</span><div><h3>${v} ${tier(v)}</h3><p>${t}</p></div></li>`).join('')}
+        ${c.visions.map(([v, t], i) => `<li><span class="n">${i + 1}</span><div><h3><a href="#/v/${vslug(v)}">${v}</a> ${tier(v)}</h3><p>${t}</p></div></li>`).join('')}
       </ol>
 
       ${c.final ? `
@@ -116,8 +117,54 @@ function visions() {
         </div>
         <ul class="vpts">${pts.map(p => `<li>${p}</li>`).join('')}</ul>
         ${u.length ? `<p class="vuse">Usada por: ${u.join(', ')}</p>` : ''}
+        <a class="vmore" href="#/v/${slug}">Como obter, habilidades e Mastery Rank</a>
       </li>`; }).join('')}
     </ul>`).join('')}`;
+}
+
+let VKIT = null; // carregado só ao abrir a página de uma Vision
+const TIERS_AWK = ['Base', 'Awakening 1', 'Awakening 2', 'Awakening 3'];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const statTags = h => ['ap', 'mp', 'st'].filter(x => h[x] != null).map(x => `<span class="stat">${h[x]} ${x === 'st' ? 'Stagger' : x.toUpperCase()}</span>`).join('');
+
+function visionDetail(slug) {
+  const entry = Object.entries(VISIONS).flatMap(([t, l]) => l.map(v => [t, v])).find(([, v]) => v[0].toLowerCase().replace(/[’']/g, '').replace(/ /g, '-') === slug);
+  if (!entry) return notFound();
+  const [t, [n, papel, el]] = entry;
+  const [w, h] = VSIZE[slug];
+  const fill = () => {
+    const k = VKIT[slug], box = document.getElementById('vkit');
+    if (!box || !k) return;
+    box.innerHTML = `
+      <section class="combo"><h3>Como obter · ${esc(k.como.tipo)}</h3><p>${esc(k.como.texto)}</p></section>
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Resonance (assinatura)</h2>
+      <div class="endgame"><p><b>${esc(k.sig.nome)}</b></p><p class="note" lang="en">${esc(k.sig.desc)}</p></div>
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Habilidades que ensina</h2>
+      <p class="note">O que cada nível de Awakening libera e quanto AP custa para equipar.</p>
+      ${k.awk.map(a => `
+        <h3 class="awk">${TIERS_AWK[a.tier]}${a.item ? ` <span>· ${esc(a.item)}</span>` : ''}</h3>
+        <ul class="list abil-list">${a.habs.map(x => `<li><div><h3>${esc(x.nome)} ${statTags(x)}</h3><p lang="en">${esc(x.desc)}</p></div></li>`).join('')}</ul>`).join('')}
+      <h2 class="sec"><span class="gem" aria-hidden="true"></span>Mastery Rank</h2>
+      <p class="note">MRP total necessário para cada rank e o que ele dá.</p>
+      <ol class="list mr-list">${k.mr.map(r => `<li><span class="n">MR ${r.mr}</span><div>
+        <p class="mrp">${r.mrp.toLocaleString('pt-BR')} MRP</p>
+        ${r.itens.map(x => x.desc ? `<h3>${esc(x.nome)} ${statTags(x)}</h3><p lang="en">${esc(x.desc)}</p>` : `<h3>${esc(x.nome)}</h3>`).join('')}
+      </div></li>`).join('')}</ol>`;
+  };
+  if (VKIT) setTimeout(fill);
+  else fetch('vkit.json').then(r => r.json()).then(d => { VKIT = d; fill(); })
+    .catch(() => { const b = document.getElementById('vkit'); if (b) b.innerHTML = '<p class="note">Não deu para carregar os dados desta Vision. Confira a conexão e tente de novo.</p>'; });
+  return `
+  <a class="back" href="#/v">← Visions</a>
+  <article class="detail">
+    <div class="portrait vportrait"><img src="img/visions/${slug}.webp" width="${w}" height="${h}" alt="${esc(n)}"></div>
+    <div>
+      <div class="vhead"><img src="img/visions/${slug}-icon.webp" width="56" height="56" alt="">
+        <div><h1>${n} ${tier(n)}</h1></div></div>
+      <p class="meta"><span><b>Papel:</b> ${papel}</span><span><b>Elementos:</b> ${el}</span></p>
+      <div id="vkit"><div class="skel"></div><div class="skel"></div><div class="skel short"></div></div>
+    </div>
+  </article>`;
 }
 
 const shard = '<div class="shard" aria-hidden="true"><i></i><i></i><i></i></div>';
@@ -137,11 +184,11 @@ window.addEventListener('unhandledrejection', e => errorScreen(e.reason));
 
 function route() {
   const [, kind, arg] = (location.hash.replace(/^#/, '') || '/').split('/');
-  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? visions() : notFound();
+  const html = !kind ? home() : kind === 'p' ? character(arg) : kind === 'c' ? chapter(arg || '1') : kind === 'v' ? (arg ? visionDetail(arg) : visions()) : notFound();
   main.innerHTML = html;
   const tab = kind === 'c' || kind === 'v' ? kind : !kind || kind === 'p' ? 'p' : '';
   document.querySelectorAll('.tabs a').forEach(a => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? 'Visions' : '';
+  const name = kind === 'p' && CHARS[arg] ? CHARS[arg].nome : kind === 'c' ? (CHAPTERS.find(x => x.id === (arg || '1')) || {}).nome : kind === 'v' ? (arg ? 'Vision' : 'Visions') : '';
   document.title = (name ? name + ' · ' : '') + 'Guia de Build — Final Fantasy Resonance';
   scrollTo(0, 0);
   if (kind) main.focus({ preventScroll: true });

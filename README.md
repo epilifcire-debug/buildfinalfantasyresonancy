@@ -2,7 +2,7 @@
 
 PWA estático (HTML/CSS/JS, sem backend) com:
 - **Personagens:** melhores Visions (com tier), combo principal, build de fim de jogo, escolha de diálogo e em que capítulo usar cada um.
-- **Visions:** tier list S/A/B/C com sprite animado e ícone de cada uma (artes do ffresonance.wiki), papel, elementos, pontos fortes e quem usa cada uma.
+- **Visions:** tier list S/A/B/C com sprite animado e ícone de cada uma (artes do ffresonance.wiki), papel, elementos, pontos fortes e quem usa cada uma. Cada Vision tem página com como obter, Resonance, habilidades por Awakening (com o shard) e Mastery Rank com MRP (`vkit.json`, do ffresonance.wiki).
 - **Times por capítulo:** time ativo e reserva do Capítulo 1 ao fim de jogo, com dicas.
 
 ## Rodar local
