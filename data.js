@@ -288,3 +288,6 @@ const VISIONS = {
 
 // Tier de cada Vision, derivado da tier list acima (chave com apóstrofo reto).
 const TIER = Object.fromEntries(Object.entries(VISIONS).flatMap(([t, l]) => l.map(v => [v[0].replace('\u2019', "'"), t])));
+
+// Tamanho de exibição dos sprites animados (metade do arquivo = pixel nativo).
+const VSIZE = {"aileen":[168,116],"amelia":[104,122],"ayaka":[158,132],"bartz":[208,200],"camille":[178,128],"cecil":[146,166],"charlotte":[130,118],"clive":[170,132],"cloud":[140,140],"firion":[144,162],"leah":[100,112],"lightning":[210,194],"noctis":[170,140],"onion-knight":[134,156],"sephiroth":[238,248],"shantotto":[100,106],"squall":[96,144],"terra":[170,128],"tidus":[128,124],"tronn":[132,136],"vaan":[210,158],"victoria":[160,136],"warrior-of-light":[164,168],"wilhelm":[194,138],"yshtola":[122,144],"zidane":[232,178]};

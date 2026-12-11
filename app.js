@@ -106,9 +106,14 @@ function visions() {
     <h2 class="sec" id="t-${t}"><span class="tier ${t} big">${t}</span>${TIER_TXT[t]}</h2>
     <ul class="vgrid">${list.map(([n, papel, el, pts]) => {
       const u = usa(n);
+      const slug = n.toLowerCase().replace(/[\u2019']/g, '').replace(/ /g, '-');
+      const [w, h] = VSIZE[slug] || [];
       return `<li class="vcard">
-        <h3>${n}</h3>
-        <p class="role">${papel} · ${el}</p>
+        ${w ? `<div class="vstage"><img src="img/visions/${slug}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async"></div>` : ''}
+        <div class="vhead">
+          <img src="img/visions/${slug}-icon.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+          <div><h3>${n}</h3><p class="role">${papel} · ${el}</p></div>
+        </div>
         <ul class="vpts">${pts.map(p => `<li>${p}</li>`).join('')}</ul>
         ${u.length ? `<p class="vuse">Usada por: ${u.join(', ')}</p>` : ''}
       </li>`; }).join('')}
